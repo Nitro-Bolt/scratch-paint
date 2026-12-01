@@ -38,6 +38,7 @@ import TextMode from '../../containers/text-mode.jsx';
 import EffectsMode from '../../containers/effects-mode.jsx';
 
 import Formats, {isBitmap, isVector} from '../../lib/format';
+import canReadPixelsFromCanvas from '../../lib/tw-canvas-readback';
 import styles from './paint-editor.css';
 
 import bitmapIcon from './icons/bitmap.svg';
@@ -63,6 +64,17 @@ const messages = defineMessages({
         defaultMessage: 'Swap',
         description: 'Label for button that swaps the fill and stroke colors',
         id: 'paint.paintEditor.swap'
+    },
+    canvasReadbackBlocked: {
+        // eslint-disable-next-line max-len
+        defaultMessage: 'Your browser is preventing this page from reading true pixel data. Editing costumes may result in corruption, and several tools will not work at all. Please adjust your browser settings for this site for the editor to work properly.',
+        description: 'Warning shown in the paint editor when the browser blocks or adds noise to canvas readback',
+        id: 'tw.paint.canvasReadbackBlocked'
+    },
+    canvasReadbackLearnMore: {
+        defaultMessage: 'Learn more',
+        description: 'Link in the canvas pixel alteration warning to a page explaining the issue',
+        id: 'tw.paint.canvasReadbackLearnMore'
     }
 });
 
@@ -319,6 +331,23 @@ const PaintEditorComponent = props => (
             ) : null}
 
             <div className={styles.controlsContainer}>
+                {canReadPixelsFromCanvas() ? null : (
+                    <div
+                        className={styles.farblingWarning}
+                        role="alert"
+                    >
+                        {props.intl.formatMessage(messages.canvasReadbackBlocked)}
+                        {' '}
+                        <a
+                            className={styles.farblingWarningLink}
+                            href="https://docs.turbowarp.org/farbling"
+                            rel="noopener noreferrer"
+                            target="_blank"
+                        >
+                            {props.intl.formatMessage(messages.canvasReadbackLearnMore)}
+                        </a>
+                    </div>
+                )}
                 {/* Canvas */}
                 <ScrollableCanvas
                     canvas={props.canvas}
