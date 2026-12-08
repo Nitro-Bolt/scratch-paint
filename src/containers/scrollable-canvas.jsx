@@ -83,6 +83,7 @@ class ScrollableCanvas extends React.Component {
     handleHorizontalScrollbarMouseDown (event) {
         this.initialMouseX = getEventXY(event).x;
         this.initialScreenX = paper.view.matrix.tx;
+        this.horizontalScrollbarTrackWidth = event.currentTarget.parentElement.clientWidth || 1;
         window.addEventListener('mousemove', this.handleHorizontalScrollbarMouseMove);
         window.addEventListener('touchmove', this.handleHorizontalScrollbarMouseMove, {passive: false});
         window.addEventListener('mouseup', this.handleHorizontalScrollbarMouseUp);
@@ -91,7 +92,8 @@ class ScrollableCanvas extends React.Component {
     }
     handleHorizontalScrollbarMouseMove (event) {
         const dx = this.initialMouseX - getEventXY(event).x;
-        paper.view.matrix.tx = this.initialScreenX + (dx * paper.view.zoom * 2);
+        const scale = (paper.view.zoom * getWorkspaceBounds().width) / this.horizontalScrollbarTrackWidth;
+        paper.view.matrix.tx = this.initialScreenX + (dx * scale);
         clampViewBounds();
         this.props.updateViewBounds(paper.view.matrix);
         event.preventDefault();
@@ -108,6 +110,7 @@ class ScrollableCanvas extends React.Component {
     handleVerticalScrollbarMouseDown (event) {
         this.initialMouseY = getEventXY(event).y;
         this.initialScreenY = paper.view.matrix.ty;
+        this.verticalScrollbarTrackHeight = event.currentTarget.parentElement.clientHeight || 1;
         window.addEventListener('mousemove', this.handleVerticalScrollbarMouseMove);
         window.addEventListener('touchmove', this.handleVerticalScrollbarMouseMove, {passive: false});
         window.addEventListener('mouseup', this.handleVerticalScrollbarMouseUp);
@@ -116,7 +119,8 @@ class ScrollableCanvas extends React.Component {
     }
     handleVerticalScrollbarMouseMove (event) {
         const dy = this.initialMouseY - getEventXY(event).y;
-        paper.view.matrix.ty = this.initialScreenY + (dy * paper.view.zoom * 2);
+        const scale = (paper.view.zoom * getWorkspaceBounds().height) / this.verticalScrollbarTrackHeight;
+        paper.view.matrix.ty = this.initialScreenY + (dy * scale);
         clampViewBounds();
         this.props.updateViewBounds(paper.view.matrix);
         event.preventDefault();
