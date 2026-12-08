@@ -18,8 +18,8 @@ const PADDING_PERCENT = 25; // Padding as a percent of the max of width/height o
 const BUFFER = 50; // Number of pixels of allowance around objects at the edges of the workspace
 const MIN_RATIO = .125; // Zoom in to at least 1/8 of the screen. This way you don't end up incredibly
 //                         zoomed in for tiny costumes.
-const OUTERMOST_ZOOM_LEVEL = 0.25;
-let CANVAS_SIZE_MULTIPLIER = 2; // Size multiplier for the canvas
+let OUTERMOST_ZOOM_LEVEL = 0.25;
+let CANVAS_SIZE_MULTIPLIER = 1; // Size multiplier for the canvas
 
 let ART_BOARD_BOUNDS;
 let MAX_WORKSPACE_BOUNDS;
@@ -31,6 +31,7 @@ window.canvasSizeMultiplier = CANVAS_SIZE_MULTIPLIER;
 const setCanvasSizeMultiplier = value => {
     CANVAS_SIZE_MULTIPLIER = value;
     window.canvasSizeMultiplier = value;
+    OUTERMOST_ZOOM_LEVEL = 1 / (CANVAS_SIZE_MULTIPLIER + 3);
 };
 
 const resizeView = (width, height) => {
