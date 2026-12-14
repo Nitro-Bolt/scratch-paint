@@ -339,22 +339,6 @@ class ColorPickerComponent extends React.Component {
                     </div>
                     <RecentColorsContainer onApplyToSelection={this.props.onApplyRecentColor} />
                 </div>
-                <div className={styles.pickerRow}>
-                    <Input
-                        type="color"
-                        className={styles.pickerColor}
-                        // HTML color input does not understand transparency
-                        value={this.props.hexColor ? this.props.hexColor.substr(0, 7) : '#000000'}
-                        onChange={this.props.onHexColorChange}
-                    />
-                    <BufferedInput
-                        type="text"
-                        className={styles.pickerText}
-                        value={this.props.hexColor || '#00000000'}
-                        onSubmit={this.props.onHexColorChange}
-                        placeholder="#123abc"
-                    />
-                </div>
                 <div className={styles.swatchRow}>
                     <div className={styles.swatches}>
                         {this.props.mode === Modes.BIT_LINE ||
@@ -379,6 +363,13 @@ class ColorPickerComponent extends React.Component {
                             </div>)
                         }
                     </div>
+                    <BufferedInput
+                        type="text"
+                        className={styles.pickerText}
+                        value={this.props.hexColor || '#00000000'}
+                        onSubmit={this.props.onHexColorChange}
+                        placeholder="#123abc"
+                    />
                     <div className={styles.swatches}>
                         <div
                             className={classNames({

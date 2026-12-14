@@ -1,6 +1,5 @@
 @import "../../css/colors";
 @import "../../css/units";
-@import "../../css/colors";
 @import "../../css/filters.css";
 
 /* Popover styles */
@@ -35,13 +34,27 @@ body :global(.Popover) {
 .swatch-row {
     display: flex;
     flex-direction: row;
+    align-items: center;
     justify-content: space-between;
+}
+
+.row {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.color-picker-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
 }
 
 .row-header {
     font-family: "Helvetica Neue", Helvetica, sans-serif;
     font-size: 0.65rem;
-    margin: 8px 8px 0 8px;
+    margin-left: 8px;
+    margin-right: 8px;
 }
 
 .label-name {
@@ -50,7 +63,6 @@ body :global(.Popover) {
 
 .divider {
     border-top: 1px solid $ui-pane-border;
-    margin: 8px;
 }
 
 .swap-button {
@@ -58,14 +70,10 @@ body :global(.Popover) {
     margin-right: 8px;
 }
 
-.swatches {
-    margin: 8px;
-}
-
 .swatch {
     width: 1.5rem;
     height: 1.5rem;
-    border: 1px solid $ui-pane-border;
+    border: 1px solid transparent;
     border-radius: 4px;
     box-sizing: content-box;
     display: flex;
@@ -105,7 +113,7 @@ body :global(.Popover) {
     display: flex;
     flex-direction: row;
     justify-content: center;
-    margin: 8px;
+    margin: 6px;
     user-select: none;
 }
 
@@ -148,32 +156,8 @@ body :global(.Popover) {
     flex-direction: row-reverse;
 }
 
-.picker-row {
-    display: flex;
-    margin: 8px;
-    margin-top: 12px;
-    width: 150px;
-    align-items: center;
-}
-.picker-row .picker-color {
-    border: none;
-    border-radius: 0;
-    padding: 0 0.2rem;
-    width: 3rem;
+.swatch-row .picker-text {
     box-sizing: border-box;
-    cursor: pointer;
-    margin: 0;
-    padding: 0;
-}
-.picker-row .picker-text {
-    box-sizing: border-box;
-    width: 100%;
-}
-[dir="ltr"] .picker-row .picker-text {
-    border-top-left-radius: 0;
-    border-bottom-left-radius: 0;
-}
-[dir="rtl"] .picker-row .picker-text {
-    border-top-right-radius: 0;
-    border-bottom-right-radius: 0;
+    height: 1.75rem;
+    width: 6.5rem;
 }
