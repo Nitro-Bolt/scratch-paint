@@ -8,7 +8,6 @@ import log from '../log/log';
 // Once they are imported however, both SVGs and bitmaps are on
 // canvases of ART_BOARD size.
 
-/* eslint-disable import/no-mutable-exports */
 let SVG_ART_BOARD_WIDTH;
 let SVG_ART_BOARD_HEIGHT;
 let ART_BOARD_WIDTH;
@@ -24,7 +23,6 @@ let CANVAS_SIZE_MULTIPLIER = 1; // Size multiplier for the canvas
 let ART_BOARD_BOUNDS;
 let MAX_WORKSPACE_BOUNDS;
 let _workspaceBounds;
-/* eslint-enable import/no-mutable-exports */
 
 window.canvasSizeMultiplier = CANVAS_SIZE_MULTIPLIER;
 
@@ -82,15 +80,13 @@ const setWorkspaceBounds = clipEmpty => {
     let right = bounds.right;
 
     // Center in view if viewport is larger than workspace
-    let hDiff = 0;
-    let vDiff = 0;
     if (bounds.width < paper.view.bounds.width) {
-        hDiff = (paper.view.bounds.width - bounds.width) / 2;
+        const hDiff = (paper.view.bounds.width - bounds.width) / 2;
         left -= hDiff;
         right += hDiff;
     }
     if (bounds.height < paper.view.bounds.height) {
-        vDiff = (paper.view.bounds.height - bounds.height) / 2;
+        const vDiff = (paper.view.bounds.height - bounds.height) / 2;
         top -= vDiff;
         bottom += vDiff;
     }

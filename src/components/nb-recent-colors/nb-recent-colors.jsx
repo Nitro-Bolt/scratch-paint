@@ -18,7 +18,7 @@ const RecentColorsComponent = ({recentColors, onSelectColor}) => {
                     noArrow
                     outline={false}
                     size={'1.5rem'}
-                    onClick={() => onSelectColor(entry)} // eslint-disable-line react/jsx-no-bind
+                    onClick={() => onSelectColor(entry)}
                 />
             ))}
         </div>

@@ -42,7 +42,7 @@ import canReadPixelsFromCanvas from '../../lib/tw-canvas-readback';
 import styles from './paint-editor.css';
 
 import bitmapIcon from './icons/bitmap.svg';
-import swapIcon from '!../../tw-recolor/build!./icons/swap.svg';
+import swapIcon from '!!../../tw-recolor/build!./icons/swap.svg';
 import zoomInIcon from './icons/zoom-in.svg';
 import zoomOutIcon from './icons/zoom-out.svg';
 import zoomResetIcon from './icons/zoom-reset.svg';
@@ -66,7 +66,6 @@ const messages = defineMessages({
         id: 'paint.paintEditor.swap'
     },
     canvasReadbackBlocked: {
-        // eslint-disable-next-line max-len
         defaultMessage: 'Your browser is preventing this page from reading true pixel data. Editing costumes may result in corruption, and several tools will not work at all. Please adjust your browser settings for this site for the editor to work properly.',
         description: 'Warning shown in the paint editor when the browser blocks or adds noise to canvas readback',
         id: 'tw.paint.canvasReadbackBlocked'
@@ -84,7 +83,7 @@ const PaintEditorComponent = props => (
         dir={props.rtl ? 'rtl' : 'ltr'}
         data-paint-theme={props.theme}
     >
-        {props.canvas !== null ? ( // eslint-disable-line no-negated-condition
+        {props.canvas !== null ? (
             <div className={styles.editorContainerTop}>
                 {/* First row */}
                 <div className={styles.row}>
@@ -177,7 +176,7 @@ const PaintEditorComponent = props => (
 
         <div className={styles.topAlignRow}>
             {/* Modes */}
-            {props.canvas !== null && isVector(props.format) ? ( // eslint-disable-line no-negated-condition
+            {props.canvas !== null && isVector(props.format) ? (
                 <div className={styles.modeSelector}>
                     <SelectMode
                         onUpdateImage={props.onUpdateImage}
@@ -260,7 +259,7 @@ const PaintEditorComponent = props => (
                 </div>
             ) : null}
 
-            {props.canvas !== null && isBitmap(props.format) ? ( // eslint-disable-line no-negated-condition
+            {props.canvas !== null && isBitmap(props.format) ? (
                 <div className={styles.modeSelector}>
                     <BitBrushMode
                         onUpdateImage={props.onUpdateImage}

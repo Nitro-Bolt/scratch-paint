@@ -7,15 +7,15 @@ npm-*
 
 # Build
 playground/*
-dist/*
+/dist/
 
 # Editors
 /#*
 *~
 
 # generated translation files
-/translations
 /locale
+/translations/
 
 # tests
 /test/results/*

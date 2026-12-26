@@ -26,7 +26,7 @@ import effectDefinitions, {applyToVector, applyToBitmap} from '../lib/effects.js
 import {applyBlendModeToSelection, getBlendModeFromSelection} from '../helper/blend-mode.js';
 
 const promptEffectParams = request => {
-    const answer = window.prompt( // eslint-disable-line no-alert
+    const answer = window.prompt(
         `Effect data parameters (${JSON.stringify(request.params)}):`
     );
     if (answer === null) return Promise.resolve(null);
@@ -381,7 +381,7 @@ ModeTools.propTypes = {
     onRequestEffectParams: PropTypes.func,
     // Listen on selected items to update hasSelectedPoints
     selectedItems:
-        PropTypes.arrayOf(PropTypes.instanceOf(paper.Item)), // eslint-disable-line react/no-unused-prop-types
+        PropTypes.arrayOf(PropTypes.instanceOf(paper.Item)),
     setSelectedItems: PropTypes.func.isRequired
 };
 

@@ -90,9 +90,9 @@ const hsbToRgb = (h, s, v) => {
     const c = v * s;
     const hp = (((h % 360) + 360) % 360) / 60;
     const x = c * (1 - Math.abs((hp % 2) - 1));
-    let r = 0;
-    let g = 0;
-    let b = 0;
+    let r;
+    let g;
+    let b;
     if (hp < 1) [r, g, b] = [c, x, 0];
     else if (hp < 2) [r, g, b] = [x, c, 0];
     else if (hp < 3) [r, g, b] = [0, c, x];

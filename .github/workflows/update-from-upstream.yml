@@ -1,0 +1,31 @@
+name: Update from Upstream
+
+on:
+  repository_dispatch:
+    types: [upstream-updated]
+
+jobs:
+  update:
+    if: github.event.client_payload.source == 'scratch-l10n'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: develop
+          token: ${{ secrets.AUTOMATION }}
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+      - run: pnpm update scratch-l10n
+      - name: Commit and push dependency update
+        run: |
+          if git diff --quiet -- pnpm-lock.yaml package.json; then
+            exit 0
+          fi
+          git config user.name "GitHub Action"
+          git config user.email "action@github.com"
+          git add pnpm-lock.yaml package.json
+          git commit -m "chore: update scratch-l10n"
+          git pull --rebase origin develop
+          git push origin develop

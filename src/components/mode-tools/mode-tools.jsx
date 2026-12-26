@@ -34,25 +34,25 @@ import Button from '../button/button.jsx';
 import TWRenderRecoloredImage from '../../tw-recolor/render.jsx';
 import {BLEND_MODES, MIXED_BLEND_MODE, getBlendModeName} from '../../lib/blend-modes';
 
-import copyIcon from '!../../tw-recolor/build!./icons/copy.svg';
-import cutIcon from '!../../tw-recolor/build!./icons/cut.svg';
-import pasteIcon from '!../../tw-recolor/build!./icons/paste.svg';
-import deleteIcon from '!../../tw-recolor/build!./icons/delete.svg';
+import copyIcon from '!!../../tw-recolor/build!./icons/copy.svg';
+import cutIcon from '!!../../tw-recolor/build!./icons/cut.svg';
+import pasteIcon from '!!../../tw-recolor/build!./icons/paste.svg';
+import deleteIcon from '!!../../tw-recolor/build!./icons/delete.svg';
 
 import bitBrushIcon from '../bit-brush-mode/brush.svg';
 import bitEraserIcon from '../bit-eraser-mode/eraser.svg';
 import bitLineIcon from '../bit-line-mode/line.svg';
 import brushIcon from '../brush-mode/brush.svg';
-import curvedPointIcon from '!../../tw-recolor/build!./icons/curved-point.svg';
+import curvedPointIcon from '!!../../tw-recolor/build!./icons/curved-point.svg';
 import eraserIcon from '../eraser-mode/eraser.svg';
-import flipHorizontalIcon from '!../../tw-recolor/build!./icons/flip-horizontal.svg';
-import flipVerticalIcon from '!../../tw-recolor/build!./icons/flip-vertical.svg';
-import centerIcon from '!../../tw-recolor/build!./icons/center.svg';
-import straightPointIcon from '!../../tw-recolor/build!./icons/straight-point.svg';
-import maskIcon from '!../../tw-recolor/build!./icons/mask.svg';
-import subtractIcon from '!../../tw-recolor/build!./icons/subtract.svg';
-import filterIcon from '!../../tw-recolor/build!./icons/filter.svg';
-import mergeIcon from '!../../tw-recolor/build!./icons/merge.svg';
+import flipHorizontalIcon from '!!../../tw-recolor/build!./icons/flip-horizontal.svg';
+import flipVerticalIcon from '!!../../tw-recolor/build!./icons/flip-vertical.svg';
+import centerIcon from '!!../../tw-recolor/build!./icons/center.svg';
+import straightPointIcon from '!!../../tw-recolor/build!./icons/straight-point.svg';
+import maskIcon from '!!../../tw-recolor/build!./icons/mask.svg';
+import subtractIcon from '!!../../tw-recolor/build!./icons/subtract.svg';
+import filterIcon from '!!../../tw-recolor/build!./icons/filter.svg';
+import mergeIcon from '!!../../tw-recolor/build!./icons/merge.svg';
 import roundedCornerIcon from './icons/rounded-corner.svg';
 import pentagonIcon from './icons/pentagon.svg';
 import bitOvalIcon from '../bit-oval-mode/oval.svg';
@@ -64,11 +64,11 @@ import alignCenterIcon from './icons/align-center.svg';
 import alignRightIcon from './icons/align-right.svg';
 import alignJustifyIcon from './icons/align-justify.svg';
 import effectsColorIcon from './icons/effects-color.svg';
-import effectsHueShiftIcon from '!../../tw-recolor/build!./icons/effects-hueShift.svg';
-import effectsBrightnessIcon from '!../../tw-recolor/build!./icons/effects-brightness.svg';
-import effectsSaturateIcon from '!../../tw-recolor/build!./icons/effects-saturate.svg';
-import effectsOpacityIcon from '!../../tw-recolor/build!./icons/effects-opacity.svg';
-import effectsPosterizeIcon from '!../../tw-recolor/build!./icons/effects-posterize.svg';
+import effectsHueShiftIcon from '!!../../tw-recolor/build!./icons/effects-hueShift.svg';
+import effectsBrightnessIcon from '!!../../tw-recolor/build!./icons/effects-brightness.svg';
+import effectsSaturateIcon from '!!../../tw-recolor/build!./icons/effects-saturate.svg';
+import effectsOpacityIcon from '!!../../tw-recolor/build!./icons/effects-opacity.svg';
+import effectsPosterizeIcon from '!!../../tw-recolor/build!./icons/effects-posterize.svg';
 
 import {MAX_STROKE_WIDTH} from '../../reducers/stroke-width';
 
@@ -250,7 +250,6 @@ const ModeToolsComponent = props => {
     const EffectOption = ({id, message, icon}) => (
         <Button
             className={styles.modMenuItem}
-            // eslint-disable-next-line react/jsx-no-bind
             onClick={() => props.onApplyEffect(id)}
         >
             <TWRenderRecoloredImage
@@ -285,7 +284,6 @@ const ModeToolsComponent = props => {
                                     key={mode}
                                     className={styles.modMenuItem}
                                     highlighted={props.blendMode === mode}
-                                    // eslint-disable-next-line react/jsx-no-bind
                                     onClick={() => props.onChangeBlendMode(mode)}
                                 >
                                     <span>{getBlendModeName(mode)}</span>
@@ -869,7 +867,6 @@ ModeToolsComponent.propTypes = {
     onAlignCenter: PropTypes.func.isRequired,
     onAlignRight: PropTypes.func.isRequired,
     onAlignJustify: PropTypes.func.isRequired,
-    // eslint-disable-next-line react/no-unused-prop-types
     onApplyEffect: PropTypes.func.isRequired,
     blendMode: PropTypes.string,
     hasSelection: PropTypes.bool,
